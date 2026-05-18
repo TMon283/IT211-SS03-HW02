@@ -1,0 +1,27 @@
+1. Các thành phần có trong HTTP Request trên là:
+- Method: POST -> gửi dữ liệu lên server để tạo mới tài nguyên
+- Header: -> Cung cấp thông tin bổ sung cho request
+    + URL: /api/sanpham -> đường dẫn đến api sử lí sản phẩm
+    + Host: example.com -> tên miền server nhận request
+    + Content-Type: application/json -> Dữ liệu gửi đi có định dạng JSON
+    + Authorization: Bearer abc123 -> Token xác thực người dùng
+    + Content-Length: 48 -> Độ dài nội dung body
+- Body: Chứa dữ liệu sản phẩm cần tạo: tên, giá, tồn kho
+
+2. Các thành phần có trong HTTP Response trên là:
+- Status line: HTTP/1.1 201 Created -> Mã trạng thái (yêu cầu thành công, tài nguyên mới đã được tạo)
+- Header: -> Thông tin phản hồi từ server
+    + Date: -> Thời điểm server gửi phản hồi
+    + Content-Type: -> Dữ liệu trả về là JSON
+    + Location: -> Đường dẫn đến tài nguyên vừa được tạo (/api/sanpham/101)
+- Body: -> Dữ liệu sản phẩm vừa được tạo, có thêm id do server cấp
+
+3. Nếu client gửi request nhưng sản phẩm không tồn tại -> Server sẽ trả về 404 Not Found
+-> Vì:
+    - Mã 404 thuộc nhóm 4xx (Client Error), nghĩa là lỗi do phía client
+    - Cụ thể, client yêu cầu một tài nguyên (sản phẩm có ID 999) không tồn tại trên server,
+    nên server phản hồi rằng “Không tìm thấy tài nguyên”
+
+4. Khi server gặp lỗi xử lý không xác định -> Mã trạng thái thường dùng là 500 Internal Server Error
+Vì mã 500 cho biết server gặp sự cố nội bộ, không thể hoàn tất yêu cầu, nhưng không chỉ rõ
+nguyên nhân cụ thể
